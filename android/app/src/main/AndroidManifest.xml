@@ -42,6 +42,7 @@
     </application>
 
     <queries>
+        <package android:name="ua.school.xashengine" />
         <package android:name="su.xash.engine" />
         <package android:name="su.xash.engine.test" />
     </queries>
