@@ -23,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Set application ID for school test
-        run: sed -i 's/applicationId = "su.xash.cs16client"/applicationId = "ua.school.cs16client"/;s/minSdk = 21/minSdk = 24/' android/app/build.gradle
+        run: sed -i 's/applicationId = "su.xash.cs16client"/applicationId = "ua.school.cs16client"/;s/minSdk = 21/minSdk = 24/;s/"armeabi-v7a", "arm64-v8a", "x86"/"arm64-v8a"/' android/app/build.gradle
       - name: Build unsigned release bundle
         working-directory: android
         run: ./gradlew --no-daemon bundleGitRelease
