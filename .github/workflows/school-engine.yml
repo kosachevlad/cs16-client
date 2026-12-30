@@ -34,7 +34,9 @@ jobs:
         env:
           JAVA_HOME: ${{ github.workspace }}/java
           ANDROID_HOME: ${{ github.workspace }}/sdk
-        run: ./gradlew --no-daemon bundleRelease
+        run: |
+          unset ANDROID_SDK_ROOT
+          ./gradlew --no-daemon bundleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: school-xash-engine-unsigned-aab
