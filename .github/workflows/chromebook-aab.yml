@@ -2,6 +2,9 @@ name: Chromebook Android bundle
 on:
   push:
     branches: [chromebook-android]
+    paths:
+      - 'android/**'
+      - '.github/workflows/chromebook-aab.yml'
   workflow_dispatch:
 permissions:
   contents: read
