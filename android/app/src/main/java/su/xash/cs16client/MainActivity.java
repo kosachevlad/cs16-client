@@ -12,7 +12,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        String pkg = "su.xash.engine.test";
+        String pkg = "ua.school.xashengine";
 
         try {
             getPackageManager().getPackageInfo(pkg, 0);
