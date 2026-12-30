@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
+      GH_CPU_OS: android
       SDL_VERSION: 2.32.10
       FFMPEG_VERSION: '9.0'
     steps:
