@@ -1,0 +1,41 @@
+name: Build school Xash engine
+on:
+  push:
+    branches: [chromebook-android]
+    paths:
+      - .github/workflows/school-engine.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SDL_VERSION: 2.32.10
+      FFMPEG_VERSION: '9.0'
+    steps:
+      - name: Checkout engine and submodules
+        uses: actions/checkout@v4
+        with:
+          repository: FWGS/xash3d-fwgs
+          ref: 563c445fe5862524f71f11ad2f66f8563700ded1
+          submodules: recursive
+      - name: Install upstream Android dependencies
+        run: bash scripts/gha/deps_android.sh
+      - name: Configure separate engine package
+        run: |
+          sed -i 's/applicationId = "su.xash.engine"/applicationId = "ua.school.xashengine"/' android/app/build.gradle.kts
+          sed -i 's/compileSdk = 35/compileSdk = 36/;s/targetSdk = 35/targetSdk = 36/' android/app/build.gradle.kts
+          "$GITHUB_WORKSPACE/sdk/cmdline-tools/tools/bin/sdkmanager" --sdk_root="$GITHUB_WORKSPACE/sdk" "platforms;android-36"
+      - name: Build unsigned engine bundle
+        working-directory: android
+        env:
+          JAVA_HOME: ${{ github.workspace }}/java
+          ANDROID_HOME: ${{ github.workspace }}/sdk
+        run: ./gradlew --no-daemon bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: school-xash-engine-unsigned-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
